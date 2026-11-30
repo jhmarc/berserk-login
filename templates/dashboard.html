@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+  <h1>WELCOME</h1>
+  <p class="sub">Signed in as <strong>{{ user['username'] }}</strong></p>
+
+  <dl class="facts">
+    <div><dt>Email</dt><dd>{{ user['email'] }}</dd></div>
+    <div><dt>Member since</dt><dd>{{ user['created_at']|dt }}</dd></div>
+    <div><dt>Last sign-in</dt><dd>{{ user['last_login']|dt }}</dd></div>
+  </dl>
+
+  <form method="post" action="{{ url_for('logout') }}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <button class="cta" type="submit">SIGN OUT <span aria-hidden="true">&rarr;</span></button>
+  </form>
+{% endblock %}

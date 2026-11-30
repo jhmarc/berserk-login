@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block content %}
+  <h1>SIGN IN</h1>
+  <p class="sub">Use your Berserk account to continue</p>
+
+  <form method="post" action="{{ url_for('login_post') }}" autocomplete="on" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label class="field">
+      <span class="sr">Username</span>
+      <input type="text" name="username" placeholder="USERNAME" value="{{ username or '' }}"
+             maxlength="20" minlength="3" autocomplete="username" required autofocus>
+    </label>
+    <label class="field">
+      <span class="sr">Password</span>
+      <input type="password" name="password" placeholder="PASSWORD"
+             maxlength="128" autocomplete="current-password" required>
+    </label>
+
+    <button class="cta" type="submit">PROCEED TO PLAY <span aria-hidden="true">&rarr;</span></button>
+  </form>
+
+  <div class="or"><span>OR</span></div>
+  <div class="social">
+    <a class="social-provider" href="{{ url_for('google_login') }}" aria-label="Continue with Google">
+      <span class="provider-logo-chip">
+        <svg class="social-logo google-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5Z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.25 5.48-4.72 7.18l7.55 5.86c4.4-4.07 6.94-10.08 6.94-17.51Z"/>
+          <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.78-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.53 2.56 10.78l7.97-6.19Z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.92-2.13 15.88-5.94l-7.55-5.86c-2.1 1.41-4.79 2.25-8.33 2.25-6.26 0-11.57-4.22-13.47-9.91l-7.97 6.19C6.51 42.62 14.62 48 24 48Z"/>
+        </svg>
+      </span>
+      <span class="provider-label">Continue with Google</span>
+      <span class="provider-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <a class="social-provider" href="{{ url_for('apple_login') }}" aria-label="Continue with Apple">
+      <span class="provider-logo-chip">
+        <svg class="social-logo apple-logo" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#111318" d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.63 14.81 3.32 6.87 8.99 6.57c1.37.07 2.33.75 3.13.81 1.2-.24 2.35-.93 3.64-.85 1.55.12 2.72.74 3.5 1.86-3.2 1.92-2.44 6.13.5 7.31-.59 1.55-1.35 3.09-2.72 4.59ZM12.03 6.4c-.15-2.3 1.7-4.2 3.85-4.4.3 2.65-2.4 4.6-3.85 4.4Z"/>
+        </svg>
+      </span>
+      <span class="provider-label">Continue with Apple</span>
+      <span class="provider-arrow" aria-hidden="true">&rarr;</span>
+    </a>
+  </div>
+
+  <p class="links">
+    <a href="{{ url_for('help_page') }}">Can’t log in?</a>
+    <span>|</span>
+    <a href="{{ url_for('register') }}">Create an account</a>
+  </p>
+{% endblock %}

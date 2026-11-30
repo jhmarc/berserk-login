@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Create account{% endblock %}
+{% block content %}
+  <h1>JOIN</h1>
+  <p class="sub">Create your Berserk account</p>
+
+  <form method="post" action="{{ url_for('register_post') }}" novalidate>
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+    <label class="field"><span class="sr">Username</span>
+      <input type="text" name="username" placeholder="USERNAME" value="{{ username or '' }}"
+             maxlength="20" minlength="3" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" required autofocus>
+    </label>
+    <label class="field"><span class="sr">Email</span>
+      <input type="email" name="email" placeholder="EMAIL" value="{{ email or '' }}"
+             maxlength="254" autocomplete="email" required>
+    </label>
+    <label class="field"><span class="sr">Password</span>
+      <input type="password" name="password" placeholder="PASSWORD (10+ CHARACTERS)"
+             minlength="10" maxlength="128" autocomplete="new-password" required>
+    </label>
+    <label class="field"><span class="sr">Confirm password</span>
+      <input type="password" name="confirm" placeholder="CONFIRM PASSWORD"
+             minlength="10" maxlength="128" autocomplete="new-password" required>
+    </label>
+    <p class="hint">Use 10+ characters with at least 3 of: lowercase, uppercase, numbers, symbols.</p>
+
+    <button class="cta" type="submit">CREATE ACCOUNT <span aria-hidden="true">&rarr;</span></button>
+  </form>
+
+  <p class="links"><a href="{{ url_for('login') }}">Already have an account? Sign in</a></p>
+{% endblock %}
