@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Sign in{% endblock %} · BERSERK</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main class="stage">
+    <section class="panel">
+      <a class="brand" href="{{ url_for('index') }}" aria-label="Berserk home">
+        <svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true">
+          <path d="M4 4 L16 4 L36 36 L24 36 Z" fill="currentColor"/>
+          <path d="M22 4 L34 4 L22 24 L16 14 Z" fill="currentColor" opacity=".55"/>
+        </svg>
+        <span>BERSERK</span>
+      </a>
+
+      <div class="panel-body">
+        {% with msgs = get_flashed_messages(with_categories=true) %}
+          {% if msgs %}
+            <div class="flashes">
+              {% for cat, msg in msgs %}
+                <p class="flash {{ cat }}" role="alert">{{ msg }}</p>
+              {% endfor %}
+            </div>
+          {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+      </div>
+
+      <footer class="panel-foot">
+        <span>BERSERK</span>
+      </footer>
+    </section>
+
+    <aside class="art" aria-hidden="true">
+      <img src="{{ url_for('static', filename='img/berserk.jpg') }}" alt="">
+    </aside>
+  </main>
+</body>
+</html>
