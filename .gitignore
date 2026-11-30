@@ -1,0 +1,10 @@
+instance/
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.db
+*.key
+*.pem
+*.p8
