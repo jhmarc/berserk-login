@@ -31,11 +31,13 @@ deployment is Render:
    `https://berserk-login.onrender.com`).
 4. Redeploy once that environment variable is set.
 
-`render.yaml` generates a persistent `SECRET_KEY` and enables secure cookies.
-SQLite is stored in `instance/users.db`; for durable production storage, attach
-a Render persistent disk at `/opt/render/project/src/instance` and keep it in
-the service configuration. Without a persistent disk, data may be lost when the
-service is recreated or redeployed.
+`render.yaml` selects Render's free web-service plan, generates a persistent
+`SECRET_KEY`, and enables secure cookies. This free plan is suitable for a
+public demo, not for accounts that need durable storage: Render's free service
+filesystem is temporary, so SQLite users and data are lost when the service
+spins down, restarts, or redeploys. Free services also sleep after 15 minutes
+without traffic and can take about a minute to wake up. Durable account storage
+requires a separate persistent database or paid storage.
 
 ## Google and Apple sign-in
 Copy `.env.example` to `.env` and fill in the values from your provider accounts.
