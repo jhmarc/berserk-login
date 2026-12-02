@@ -20,6 +20,23 @@ the source code.
 
 For HTTPS/production: set `COOKIE_SECURE=1` and optionally `SECRET_KEY=<random>`; run behind gunicorn + HTTPS reverse proxy.
 
+## Deploy for public login
+GitHub Pages is not capable of running this Flask app. The recommended public
+deployment is Render:
+
+1. Open the Render Blueprint page and connect this GitHub repository.
+2. Render will read `render.yaml`, install the dependencies, and start the app
+   with Gunicorn.
+3. Set `PUBLIC_BASE_URL` to the HTTPS service URL Render assigns (for example,
+   `https://berserk-login.onrender.com`).
+4. Redeploy once that environment variable is set.
+
+`render.yaml` generates a persistent `SECRET_KEY` and enables secure cookies.
+SQLite is stored in `instance/users.db`; for durable production storage, attach
+a Render persistent disk at `/opt/render/project/src/instance` and keep it in
+the service configuration. Without a persistent disk, data may be lost when the
+service is recreated or redeployed.
+
 ## Google and Apple sign-in
 Copy `.env.example` to `.env` and fill in the values from your provider accounts.
 The app loads `.env` locally; do not commit `.env` or provider keys.
