@@ -197,8 +197,8 @@ def audit(event: str, username: str | None = None):
 # ------------------------------------------------------------- validation
 def validate_password(pw: str, username: str) -> str | None:
     """[SEC] Password policy. Returns an error message or None if valid."""
-    if len(pw) < 10:
-        return "Password must be at least 10 characters."
+    if len(pw) < 8:
+        return "Password must be at least 8 characters."
     if len(pw) > 128:
         return "Password must be 128 characters or fewer."
     classes = sum([
