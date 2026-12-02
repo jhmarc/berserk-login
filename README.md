@@ -9,14 +9,9 @@ Open http://127.0.0.1:5000 → click **Create an account**, then sign in.
 The database (`instance/users.db`) and secret key are created automatically.
 
 ## GitHub Pages
-The root `index.html` is an informational page for GitHub Pages; it is not the
-Flask application. To publish it, open **Settings → Pages**, choose **Deploy from
-a branch**, select the branch containing this project and **/(root)**, then save.
-GitHub Pages serves static files and cannot run the Flask backend, so login,
-registration, SQLite, and OAuth will not work on a Pages URL. To use the complete
-application online, deploy the Flask app to a Python-capable hosting service and
-configure its environment variables there. The GitHub repository can still hold
-the source code.
+GitHub Pages cannot run the Flask backend. The root `index.html` redirects visitors
+to the live Flask app at `https://berserk-login.onrender.com/login`; the Pages
+address itself does not host login, registration, SQLite, or OAuth.
 
 For HTTPS/production: set `COOKIE_SECURE=1` and optionally `SECRET_KEY=<random>`; run behind gunicorn + HTTPS reverse proxy.
 
@@ -24,12 +19,11 @@ For HTTPS/production: set `COOKIE_SECURE=1` and optionally `SECRET_KEY=<random>`
 GitHub Pages is not capable of running this Flask app. The recommended public
 deployment is Render:
 
-1. Open the Render Blueprint page and connect this GitHub repository.
-2. Render will read `render.yaml`, install the dependencies, and start the app
-   with Gunicorn.
-3. Set `PUBLIC_BASE_URL` to the HTTPS service URL Render assigns (for example,
-   `https://berserk-login.onrender.com`).
-4. Redeploy once that environment variable is set.
+1. Open the Render dashboard and connect this GitHub repository as a Blueprint.
+2. Render reads `render.yaml`, installs the dependencies, and starts the app
+   with Gunicorn. The deployed app is at `https://berserk-login.onrender.com`.
+3. If enabling OAuth, set `PUBLIC_BASE_URL` to that HTTPS URL and configure the
+   provider credentials, then redeploy.
 
 `render.yaml` selects Render's free web-service plan, generates a persistent
 `SECRET_KEY`, and enables secure cookies. This free plan is suitable for a
@@ -67,7 +61,7 @@ login flow requires a Python-capable host.
 - `templates/` – HTML (Jinja2)
 - `static/css/style.css` – site styles
 - `static/img/berserk.jpg` – your background image
-- `index.html` – informational page for GitHub Pages; not the Flask login UI
+- `index.html` – redirects GitHub Pages visitors to the live Flask app
 - `.venv/`, `instance/`, `__pycache__/` – local/generated files ignored by Git
 
 ## Security checklist (search `[SEC]` in app.py)
