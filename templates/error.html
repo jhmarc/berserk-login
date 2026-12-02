@@ -1,7 +1,0 @@
-{% extends "base.html" %}
-{% block title %}Error {{ code }}{% endblock %}
-{% block content %}
-  <h1>{{ code }}</h1>
-  <p class="sub">{{ message }}</p>
-  <p class="links"><a href="{{ url_for('login') }}">Back to sign in</a></p>
-{% endblock %}

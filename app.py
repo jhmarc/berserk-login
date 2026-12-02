@@ -13,6 +13,7 @@ from functools import wraps
 
 from authlib.integrations.base_client.errors import OAuthError
 from authlib.integrations.flask_client import OAuth
+from dotenv import load_dotenv
 from flask import (Flask, abort, flash, g, redirect, render_template,
                    request, session, url_for)
 from joserfc import jwt
@@ -23,6 +24,7 @@ BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 INSTANCE_DIR = os.path.join(BASE_DIR, "instance")
 DB_PATH = os.path.join(INSTANCE_DIR, "users.db")
 os.makedirs(INSTANCE_DIR, exist_ok=True)
+load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 # ----------------------------------------------------------------- settings
 MAX_FAILED_ATTEMPTS = 5          # per account before lockout
@@ -74,6 +76,8 @@ def create_apple_client_secret():
     key_path = os.environ.get("APPLE_PRIVATE_KEY_PATH")
     if not all((client_id, team_id, key_id, key_path)):
         return ""
+    if not os.path.isabs(key_path):
+        key_path = os.path.join(BASE_DIR, key_path)
 
     with open(key_path, "rb") as key_file:
         private_key = key_file.read()

@@ -8,25 +8,48 @@ python app.py
 Open http://127.0.0.1:5000 → click **Create an account**, then sign in.
 The database (`instance/users.db`) and secret key are created automatically.
 
+## GitHub Pages
+The root `index.html` is an informational page for GitHub Pages; it is not the
+Flask application. To publish it, open **Settings → Pages**, choose **Deploy from
+a branch**, select the branch containing this project and **/(root)**, then save.
+GitHub Pages serves static files and cannot run the Flask backend, so login,
+registration, SQLite, and OAuth will not work on a Pages URL. To use the complete
+application online, deploy the Flask app to a Python-capable hosting service and
+configure its environment variables there. The GitHub repository can still hold
+the source code.
+
 For HTTPS/production: set `COOKIE_SECURE=1` and optionally `SECRET_KEY=<random>`; run behind gunicorn + HTTPS reverse proxy.
 
 ## Google and Apple sign-in
-Register these callback URLs with each provider:
-- Google: `http://127.0.0.1:5000/auth/google/callback`
-- Apple: `https://your-domain/auth/apple/callback` (Apple requires a secure public domain)
+Copy `.env.example` to `.env` and fill in the values from your provider accounts.
+The app loads `.env` locally; do not commit `.env` or provider keys.
 
-Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` for Google. For Apple, set
-`APPLE_CLIENT_ID` (your Services ID), `APPLE_TEAM_ID`, `APPLE_KEY_ID`, and
-`APPLE_PRIVATE_KEY_PATH` (path to the downloaded `.p8` key). Set
-`PUBLIC_BASE_URL` to the public site origin when running behind a reverse proxy,
-and set `COOKIE_SECURE=1` when that site uses HTTPS. Keep provider credentials
-and signing keys out of source control.
+Register these exact callback URLs with each provider:
+- Google: `http://127.0.0.1:5000/auth/google/callback`
+- Apple: `https://your-domain/auth/apple/callback` (Apple requires a public
+  HTTPS domain; use your deployed app's domain).
+
+For Google, create an OAuth client with application type **Web application** and
+add the callback URL to its authorized redirect URIs. Set
+`GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in `.env`.
+
+For Apple, enable **Sign in with Apple** for an App ID, create a Services ID, and
+configure its domain and return URL to match the public app. Set `APPLE_CLIENT_ID`
+to the Services ID, plus `APPLE_TEAM_ID` and `APPLE_KEY_ID`; save the downloaded
+`.p8` private key at the ignored path `instance/AuthKey.p8`. Never commit this key.
+
+For production, set `PUBLIC_BASE_URL` to the HTTPS origin of the Flask app and
+`COOKIE_SECURE=1`. Add the same provider settings as environment secrets on the
+Python host. GitHub Pages cannot run the Flask OAuth callbacks, so the complete
+login flow requires a Python-capable host.
 
 ## Structure
 - `app.py` – backend (routes, auth, security, SQLite)
 - `templates/` – HTML (Jinja2)
-- `static/css/style.css` – Valorant-style design
+- `static/css/style.css` – site styles
 - `static/img/berserk.jpg` – your background image
+- `index.html` – informational page for GitHub Pages; not the Flask login UI
+- `.venv/`, `instance/`, `__pycache__/` – local/generated files ignored by Git
 
 ## Security checklist (search `[SEC]` in app.py)
 | Concept | Implementation |
